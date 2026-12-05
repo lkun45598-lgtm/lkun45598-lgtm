@@ -4,7 +4,7 @@
 
 <p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="./stats/typing-static.svg"/><img src="./stats/typing.svg" width="100%" alt="Scientific agents, diffusion and developer tools — animated introduction"/></picture></p>
 
-<p align="center"><a href="mailto:lkun45598@gmail.com"><img src="./assets/badges/gmail.svg" alt="Email" height="20" /></a> &nbsp; <a href="https://github.com/lkun45598-lgtm/"><img src="./assets/badges/github.svg" alt="GitHub" height="20" /></a> &nbsp; <a href="https://www.scau.edu.cn"><img src="./assets/badges/scau.svg" alt="SCAU" height="20" /></a></p>
+<p align="center"><a href="mailto:lkun45598@gmail.com"><img src="./assets/badges/gmail.svg" alt="Email" height="20" /></a> &nbsp; <a href="https://github.com/lkun45598-lgtm/"><img src="./assets/badges/github.svg" alt="GitHub" height="20" /></a> &nbsp; <a href="https://www.scau.edu.cn"><img src="./assets/badges/scau.svg" alt="SCAU" height="20" /></a> &nbsp; <a href="https://lkun45598-lgtm.github.io/"><img src="./assets/badges/website.svg" alt="Personal research portfolio" height="20" /></a></p>
 
 <p align="center"><a href="#about"><img src="./assets/badges/nav-about.svg" alt="About" height="20" /></a> <a href="#tech-stack"><img src="./assets/badges/nav-tech-stack.svg" alt="Tech Stack" height="20" /></a> <a href="#projects"><img src="./assets/badges/nav-projects.svg" alt="Projects" height="20" /></a> <a href="#github-stats"><img src="./assets/badges/nav-github-stats.svg" alt="Stats" height="20" /></a> <a href="#contact"><img src="./assets/badges/nav-contact.svg" alt="Contact" height="20" /></a></p>
 
