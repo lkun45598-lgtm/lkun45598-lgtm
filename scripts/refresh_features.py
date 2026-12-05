@@ -1,0 +1,183 @@
+"""Build the complete profile feature set from validated public GitHub data."""
+from __future__ import annotations
+import argparse
+import datetime as dt
+import html
+import json
+from pathlib import Path
+import xml.etree.ElementTree as ET
+import update_profile as base
+import light_charts
+
+ROOT = Path(__file__).resolve().parents[1]
+STATS = ROOT / "stats"
+
+
+def streaks(days):
+    longest = run = 0
+    for row in days:
+        run = run + 1 if row["count"] else 0
+        longest = max(longest, run)
+    tail = len(days) - 1
+    if tail >= 0 and not days[tail]["count"]:
+        tail -= 1
+    current = 0
+    while tail >= 0 and days[tail]["count"]:
+        current += 1
+        tail -= 1
+    return current, longest
+
+
+def trophy(data):
+    active = sum(bool(d["count"]) for d in data["contribution_days"])
+    values = [(base.repository_count(data), "Repositories"),
+              (base.repository_stars(data), "Stars"),
+              (data["followers"], "Followers"), (active, "Active days / 365"),
+              (len(data["languages"]), "Languages")]
+    rows = [base.text(26, 34, "GitHub milestones", 20, "#81acff", 600)]
+    for i, (value, label) in enumerate(values):
+        x = 26 + i * 195
+        rows.append(f'<rect x="{x}" y="57" width="178" height="137" rx="17" fill="#151d2a"/>')
+        rows.append(f'<path d="M{x+72} 75h34v14c0 11-7 19-17 19s-17-8-17-19zm-9 2h9v14c-6 0-9-5-9-14m43 0h9c0 9-3 14-9 14m-17 17v11m-11 0h22" fill="none" stroke="#8cb4ff" stroke-width="2.4"/>')
+        rows += [base.text(x+89, 150, value, 30, "#fff", 600, "middle"),
+                 base.text(x+89, 176, label, 12, "#a9b6c9", anchor="middle")]
+    rows.append(base.text(26, 220, "All owned repositories · calendar activity · " + data["updated_at"], 11, "#9aaac0"))
+    return base.svg("GitHub milestones", "Real activity metrics; no invented ranks or platform awards", 1010, 240, rows)
+
+
+def streak_card(data, mobile=False):
+    days = data["contribution_days"]
+    current, longest = streaks(days)
+    current_end = len(days)-1 if days[-1]["count"] else len(days)-2
+    current_start = current_end-current+1 if current else None
+    best_start = best_end = None
+    run = 0
+    for i, day in enumerate(days):
+        run = run+1 if day["count"] else 0
+        if run == longest and longest:
+            best_start, best_end = i-run+1, i
+    def interval(start, end):
+        if start is None or end is None:
+            return "—"
+        dates = [dt.date.fromisoformat(days[i]["date"]) for i in [start, end]]
+        return dates[0].strftime("%b %d") + " — " + dates[1].strftime("%b %d")
+    width, height = (505, 460) if mobile else (1010, 277)
+    rows = [base.text(26, 36, "Contribution streak", 22, "#172033", 600)]
+    for index, (value, label, span) in enumerate([(current, "Current streak", interval(current_start, current_end) if current else "—"),
+                                               (longest, "Longest / 365 days", interval(best_start, best_end))]):
+        x = 26+index*(247 if mobile else 255)
+        rows += [f'<g data-streak="{index}">', base.text(x, 114, value, 49, "#2f61ce" if index==0 else "#172033", 600),
+                 base.text(x+62, 112, "days", 14, "#52627a"), base.text(x, 143, label, 13, "#52627a"),
+                 base.text(x, 169, span, 11, "#64748b"), '</g>']
+    gx, gy = (76, 259) if mobile else (604, 83)
+    if mobile:
+        rows.append('<path d="M26 198H479" stroke="#e4eaf2"/>')
+        rows.append(base.text(26, 230, "Recent 12 weeks", 13, "#52627a"))
+    else:
+        rows.append('<path d="M550 73V220" stroke="#e4eaf2"/>')
+        rows.append(base.text(gx, 58, "Recent 12 weeks", 13, "#52627a"))
+    end = dt.date.fromisoformat(days[-1]["date"])
+    origin = end-dt.timedelta(days=(end.weekday()+1)%7+77)
+    peak = max((row["count"] for row in days if row["date"]>=str(origin)),default=0)
+    colors = ["#edf1f4", "#c7e4d4", "#8bc5a5", "#4b9d72", "#24784b"]
+    for i, day in enumerate(days):
+        date = dt.date.fromisoformat(day["date"])
+        if date < origin:
+            continue
+        week, weekday = divmod((date-origin).days,7)
+        x, y = gx+week*29, gy+weekday*20
+        level = 0 if not day["count"] else min(4,1+int(3*(day["count"]/max(1,peak))**.5))
+        fill = '#3b6ddd' if current and current_start<=i<=current_end else colors[level]
+        rows.append(f'<rect x="{x}" y="{y}" width="15" height="15" rx="3" fill="{fill}"><title>{day["date"]}: {day["count"]} contributions</title></rect>')
+    for row,label in [(1,'Mon'),(3,'Wed'),(5,'Fri')]:
+        rows.append(base.text(gx-14,gy+row*20+11,label,9,'#64748b',anchor='end'))
+    legend_y = 423 if mobile else 252
+    legend_x = 76 if mobile else 604
+    rows += [f'<circle cx="{legend_x+4}" cy="{legend_y-4}" r="4" fill="#3b6ddd"/>',base.text(legend_x+16,legend_y,'Current run',10,'#64748b'),
+             f'<circle cx="{legend_x+133}" cy="{legend_y-4}" r="4" fill="#4b9d72"/>',base.text(legend_x+145,legend_y,'Earlier activity',10,'#64748b')]
+    if not mobile:
+        rows.append(base.text(26,252,f"{sum(d['count']>0 for d in days)} active days in the displayed year",11,'#64748b'))
+    return base.svg("Contribution streak", "Current and longest consecutive active-day runs within the 365-day GitHub profile calendar; "+data["updated_at"], width, height, rows)
+
+
+def local_badge(label, value, filename, color="#235dde"):
+    left, right = max(60,len(label)*7+20), max(40,len(value)*7+20)
+    w = left + right
+    content = f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="28" role="img" aria-label="{html.escape(label+": "+value)}"><rect width="{w}" height="28" rx="6" fill="{color}"/><path d="M6 0h{left-6}v28H6a6 6 0 0 1-6-6V6a6 6 0 0 1 6-6" fill="#1f2838"/><g fill="white" font-family="Arial,sans-serif" font-size="12" text-anchor="middle"><text x="{left/2}" y="18">{html.escape(label)}</text><text x="{left+right/2}" y="18">{html.escape(value)}</text></g></svg>'
+    return filename, content
+
+
+def repository_activity(data):
+    scope=json.loads((ROOT/'project-scope.json').read_text(encoding='utf-8'))
+    labels={p['repo']:p['title'] for p in scope if p['repo']}
+    repos=sorted([r for r in data['repositories'] if r['name'] in labels],key=lambda r:r.get('pushed_at',''),reverse=True)
+    rows=[base.text(28,36,'Recent public updates',22,'#81acff',600),base.text(28,60,'The four linked public projects · last push timestamp, UTC',12,'#a9b6c9')]
+    for i,repo in enumerate(repos):
+        y=100+i*54
+        language=max(repo['languages'],key=repo['languages'].get) if repo['languages'] else 'Code'
+        updated=repo.get('pushed_at','')[:10] or 'Not available'
+        rows.extend([base.text(30,y,labels[repo['name']],17,'#f2f6fc',600),base.text(515,y,language,13,'#b4c8e7'),base.text(710,y,str(repo['stars'])+' stars',13,'#b4c8e7'),base.text(958,y,updated,13,'#b4c8e7',anchor='end'),f'<path d="M28 {y+20}H982" stroke="#253246"/>'])
+    rows.append(base.text(28,332,'Public repository metadata · '+data['updated_at'],11,'#9aaac0'))
+    return base.svg('Recent public project updates','Last push dates for the linked public repositories',1010,355,rows)
+
+
+def typing(animated=True):
+    lines = ["Scientific AI agents and evaluation.", "Diffusion models and data assimilation.", "Scientific computing and developer tools."]
+    style = '<style>.line{opacity:0;animation:line 12s infinite}.line:nth-child(2){animation-delay:4s}.line:nth-child(3){animation-delay:8s}.clip{animation:type 4s steps(40,end) infinite}@keyframes type{0%{width:0}45%,80%{width:600px}100%{width:0}}@keyframes line{0%,31%{opacity:1}34%,100%{opacity:0}}@media(prefers-reduced-motion:reduce){.clip{animation:none;width:600px}.line{animation:none}.line:first-child{opacity:1}}</style>' if animated else ''
+    texts=[]
+    for i,line in enumerate(lines if animated else lines[:1]):
+        opacity=' opacity="0"' if i else ''
+        texts.append(f'<text class="line" x="215" y="39" fill="#6e9dff" font-family="Consolas,monospace" font-size="23"{opacity}>{html.escape(line)}</text>')
+    clip='<defs><clipPath id="typeclip"><rect class="clip" x="210" y="9" width="600" height="42"/></clipPath></defs>' if animated else ''
+    group='<g clip-path="url(#typeclip)">' if animated else '<g>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" width="1010" height="62" viewBox="0 0 1010 62" role="img" aria-label="Scientific agents, diffusion and developer tools">{style}{clip}{group}{"".join(texts)}</g></svg>'
+
+
+def refresh(data, star_events=None):
+    if data['login'].lower()!=base.USERNAME.lower():
+        raise ValueError('Snapshot account does not match the profile')
+    days=data['contribution_days']
+    if len(days)!=365 or any(row['count']<0 for row in days):
+        raise ValueError('Expected a complete nonnegative 365-day calendar')
+    for left,right in zip(days,days[1:]):
+        if dt.date.fromisoformat(right['date'])-dt.date.fromisoformat(left['date'])!=dt.timedelta(days=1):
+            raise ValueError('Contribution dates must be consecutive')
+    records = light_charts.history_records(data, STATS)
+    if star_events is None:
+        star_events = json.loads((STATS/"star-events.json").read_text(encoding="utf-8"))
+    chart = light_charts.star_history(star_events)
+    chart_mobile = light_charts.star_history(star_events, mobile=True)
+    outputs = {
+        "stats/github-stats.svg":base.stats_card(data), "stats/github-stats-mobile.svg":base.stats_card(data, mobile=True), "stats/languages.svg":base.languages_card(data), "stats/languages-mobile.svg":base.languages_card(data,mobile=True),
+        "stats/activity-graph.svg":base.activity_card(data), "stats/project-stars.svg":base.star_card(data),
+        "stats/trophy.svg":trophy(data), "stats/streak.svg":streak_card(data), "stats/streak-mobile.svg":streak_card(data,mobile=True),
+        "stats/star-history.svg":chart, "stats/star-history-mobile.svg":chart_mobile,
+        "profile-3d-contrib/profile-green-animate.svg":light_charts.calendar_3d(data),
+        "stats/typing.svg":typing(), "stats/typing-static.svg":typing(False),
+        "stats/repo-activity.svg":repository_activity(data),
+    }
+    for filename,label,value in [('badge-status.svg','Focus','Scientific ML'),('badge-stars.svg','Stars',str(base.repository_stars(data))),('badge-followers.svg','Followers',str(data['followers']))]:
+        name,content=local_badge(label,value,filename);outputs['stats/'+name]=content
+    for name, content in outputs.items():
+        ET.fromstring(content)
+    outputs['stats/profile-data.json']=json.dumps(data,ensure_ascii=False,indent=2)+'\n'
+    outputs['stats/star-events.json']=json.dumps(star_events,ensure_ascii=False,indent=2)+'\n'
+    outputs['stats/star-snapshots.json']=json.dumps(records,ensure_ascii=False,indent=2)+'\n'
+    for name,content in outputs.items():
+        target=ROOT/name;target.parent.mkdir(parents=True,exist_ok=True)
+        temp=target.with_suffix(target.suffix+'.tmp');temp.write_bytes(content.encode('utf-8'));temp.replace(target)
+    print(json.dumps({'updated_at':data['updated_at'],'svg_assets':len(outputs)-2,'history_snapshots':len(records),'calendar_days':len(data['contribution_days'])}))
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser();parser.add_argument('--from-snapshot',action='store_true');parser.add_argument('--calendar-only',action='store_true');parser.add_argument('--git-credentials',action='store_true');args=parser.parse_args()
+    if args.git_credentials:
+        base.TOKEN=base.git_credential_token()
+    if args.calendar_only:
+        end=dt.datetime.now(dt.timezone.utc).date();start=end-dt.timedelta(days=364)
+        days,source=base.contributions(start,end)
+        data={'contribution_days':days,'contribution_start':str(start),'contribution_end':str(end),'updated_at':dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}
+        content=light_charts.calendar_3d(data);ET.fromstring(content);target=ROOT/'profile-3d-contrib/profile-green-animate.svg';target.parent.mkdir(exist_ok=True);temp=target.with_suffix('.svg.tmp');temp.write_bytes(content.encode('utf-8'));temp.replace(target)
+    else:
+        snapshot=STATS/'profile-data.json'
+        refresh(json.loads(snapshot.read_text(encoding='utf-8'))) if args.from_snapshot else refresh(base.collect(), base.collect_star_events())

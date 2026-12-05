@@ -1,0 +1,97 @@
+[
+  {
+    "name": "python",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/python.svg",
+    "file": "python.svg",
+    "bytes": 986
+  },
+  {
+    "name": "typescript",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/typescript.svg",
+    "file": "typescript.svg",
+    "bytes": 1294
+  },
+  {
+    "name": "rust",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/rust.svg",
+    "file": "rust.svg",
+    "bytes": 4244
+  },
+  {
+    "name": "pytorch",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/pytorch.svg",
+    "file": "pytorch.svg",
+    "bytes": 451
+  },
+  {
+    "name": "tauri",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/tauri.svg",
+    "file": "tauri.svg",
+    "bytes": 680
+  },
+  {
+    "name": "numpy",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/numpy.svg",
+    "file": "numpy.svg",
+    "bytes": 775
+  },
+  {
+    "name": "scipy",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/scipy.svg",
+    "file": "scipy.svg",
+    "bytes": 1341
+  },
+  {
+    "name": "xarray",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/xarray.svg",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "name": "git",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/git.svg",
+    "file": "git.svg",
+    "bytes": 426
+  },
+  {
+    "name": "github-actions",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/githubactions.svg",
+    "file": "github-actions.svg",
+    "bytes": 1727
+  },
+  {
+    "name": "docker",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/docker.svg",
+    "file": "docker.svg",
+    "bytes": 283
+  },
+  {
+    "name": "bash",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/icons/gnubash.svg",
+    "file": "bash.svg",
+    "bytes": 2032
+  },
+  {
+    "name": "github",
+    "url": "https://raw.githubusercontent.com/primer/octicons/main/icons/mark-github-16.svg",
+    "file": "github.svg",
+    "bytes": 822
+  },
+  {
+    "name": "simple-icons-license",
+    "url": "https://raw.githubusercontent.com/simple-icons/simple-icons/develop/LICENSE.md",
+    "file": "simple-icons-license.txt",
+    "bytes": 6569
+  },
+  {
+    "name": "octicons-license",
+    "url": "https://raw.githubusercontent.com/primer/octicons/main/LICENSE",
+    "file": "octicons-license.txt",
+    "bytes": 1068
+  },
+  {
+    "name": "xarray",
+    "url": "https://docs.xarray.dev/en/stable/_static/Xarray_Logo_RGB_Mark.svg",
+    "error": "HTTP Error 404: Not Found",
+    "selected": "dataset semantic icon"
+  }
+]

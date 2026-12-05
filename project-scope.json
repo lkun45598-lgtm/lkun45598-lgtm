@@ -1,0 +1,44 @@
+[
+  {
+    "id": "scientific_agent_benchmark",
+    "title": "Scientific Agent Benchmark",
+    "repo": null,
+    "image": "benchmark-cover.svg",
+    "description": "Evaluating AI agents on scientific research tasks.",
+    "note": "Project overview illustration. No research results are shown.",
+    "link_status": "omitted at the user's request"
+  },
+  {
+    "id": "sst_diffusion",
+    "title": "SST Diffusion",
+    "repo": "SST_Reconstruction_Diffusion",
+    "image": "gulf-stream.png",
+    "description": "Sea surface temperature reconstruction with U-shaped Fourier neural operator diffusion models.",
+    "note": "Visual reference: NASA PACE public ocean imagery, not a reconstruction result."
+  },
+  {
+    "id": "tokenvane",
+    "title": "TokenVane",
+    "repo": "TokenVane",
+    "image": "tokenvane-icon.png",
+    "description": "A desktop application for AI coding usage analytics, cost estimation, account quotas and client configuration.",
+    "note": "Published TokenVane application icon.",
+    "product": true
+  },
+  {
+    "id": "wave_movie",
+    "title": "Wave_movie",
+    "repo": "Wave_movie",
+    "image": "wave-cover.svg",
+    "description": "Wavelet-domain residual-shifting diffusion for spatial super-resolution of three-component seismic velocity fields.",
+    "note": "Conceptual wave illustration, not an experimental result."
+  },
+  {
+    "id": "assimilation",
+    "title": "Assimilation",
+    "repo": "Reconstruction-Diffusion-Assimilation-",
+    "image": "cloud-vortices.jpg",
+    "description": "Diffusion posterior sampling for flow-field reconstruction and cycling data assimilation from sparse observations.",
+    "note": "Visual reference: published NASA / USGS Landsat imagery, not an experimental result."
+  }
+]

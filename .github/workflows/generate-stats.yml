@@ -4,83 +4,47 @@ on:
   schedule:
     - cron: "0 8 * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - scripts/update_profile.py
+      - scripts/refresh_features.py
+      - scripts/light_charts.py
+      - scripts/sketch_stars.py
+      - assets/fonts/handdrawn-glyphs.json
+      - project-scope.json
+      - .github/workflows/generate-stats.yml
 
 permissions:
   contents: write
 
+concurrency:
+  group: profile-main-assets
+  cancel-in-progress: false
+
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
 
-      - name: Generate stats SVGs
+      - name: Fetch GitHub data and generate validated SVGs
         env:
-          GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
-          USERNAME: lkun45598-lgtm
+          GH_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN || secrets.METRICS_TOKEN }}
+          GITHUB_PROFILE_USER: lkun45598-lgtm
+        run: python3 scripts/refresh_features.py
+
+      - name: Commit updated charts
         run: |
-          mkdir -p stats
-
-          fetch() {
-            local output="$1"; shift
-            for url in "$@"; do
-              echo "Trying: $url"
-              if curl -sSL --max-time 30 -o "$output" "$url"; then
-                if head -5 "$output" | grep -q '<svg'; then
-                  echo "  -> OK"
-                  return 0
-                fi
-              fi
-              echo "  -> Failed, trying next..."
-            done
-            echo "  -> All mirrors failed for $output"
-            return 1
-          }
-
-          # GitHub Stats + Languages cards (self-hosted, includes private + collab repos)
-          python3 scripts/generate_stats_card.py
-
-          # Activity Graph
-          fetch stats/activity-graph.svg \
-            "https://github-readme-activity-graph.vercel.app/graph?username=${USERNAME}&bg_color=0d1117&color=0891b2&line=06b6d4&point=0891b2&area_color=0891b2&area=true&hide_border=true&custom_title=Contribution%20Graph" \
-            || true
-
-          # Trophy - self-generated, no external dependency
-          OUTPUT=stats/trophy.svg python3 scripts/generate_trophy.py
-
-          # Language Donut + Skills Radar charts
-          python3 scripts/generate_charts.py
-
-          # Post-process: remove CSS animations that cause opacity:0 on GitHub
-          for svg in stats/github-stats.svg stats/languages.svg; do
-            if [ -f "$svg" ]; then
-              sed -i 's/opacity: 0;/opacity: 1;/g' "$svg"
-              echo "Fixed opacity in $svg"
-            fi
-          done
-
-          # Star History chart (public repos only; Ocean-Agent series is private)
-          fetch stats/star-history.svg \
-            "https://api.star-history.com/svg?repos=lkun45598-lgtm/SST_Data_Imputation,lkun45598-lgtm/SST_FTM,lkun45598-lgtm/SST_Data_Imputation_2.0,lkun45598-lgtm/Ifactformer-Earthquake-Prediction&type=Date" \
-            || true
-
-          # Post-process: star-history embeds an xkcd handwriting font that GitHub
-          # does not load when an SVG is rendered as an image, producing garbled text.
-          # Swap it for a web-safe stack so the chart renders correctly.
-          if [ -f stats/star-history.svg ]; then
-            sed -i 's/font-family:xkcd/font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif/g' stats/star-history.svg
-            echo "Sanitized font in stats/star-history.svg"
+          git config user.name github-actions[bot]
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add stats/ profile-3d-contrib/profile-green-animate.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "Update profile charts"
+            git pull --rebase origin main
+            git push
           fi
-
-          echo "=== Generated files ==="
-          ls -la stats/
-
-      - name: Commit & Push
-        run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
-          git add stats/
-          git diff --cached --quiet && echo "No changes" || (git commit -m "Update stats cards" && git pull --rebase && git push)
-
-
-
