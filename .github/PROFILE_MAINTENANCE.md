@@ -29,7 +29,7 @@ python scripts/verify_features.py
 
 `generate-stats.yml` uses repository secret `PROFILE_STATS_TOKEN` when present, otherwise the existing `METRICS_TOKEN`, with read access to the owner's full repository inventory and language metadata. The profile repository's built-in `github.token` does not grant that coverage. Publication reuses the existing `METRICS_TOKEN`; no credential value was copied or added by this task. An unavailable token or incomplete repository inventory fails the refresh while preserving the existing assets.
 
-The 3D-only and Snake workflows retain their existing behavior. Local checks do not claim a deployed Actions run has passed.
+The full statistics workflow also generates the 3D calendar from the same snapshot. The former independent 3D workflow is consolidated to avoid duplicate commits and mismatched snapshots. The Snake workflow keeps its separate output branch. Publication verifies the deployed workflow run separately from local checks.
 
 ## Visuals
 
@@ -51,3 +51,5 @@ Full refresh also reads the selected high-star public repositories’ current st
 ## Selected high-star projects
 
 `STAR_HISTORY_REPOS` configures the public repositories in the chart, separately from `STAR_REPOS` and `project-scope.json`, which describe the featured work. This revision chooses five from the current ranking and prioritizes related research projects among the repositories tied at 6 stars. The date axis now spans from the earliest selected repository creation through capture time. The plotted source remains current stargazers accumulated by their starred_at timestamps, not a complete historical unstar log.
+
+The same refresh also updates the native README streak summary. README-only commits do not trigger the statistics workflow, so generated summary updates do not start a second refresh. Scheduled and manual runs remain available.

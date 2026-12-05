@@ -7,7 +7,6 @@ on:
   push:
     branches: [main]
     paths:
-      - README.md
       - scripts/update_profile.py
       - scripts/refresh_features.py
       - scripts/light_charts.py
@@ -30,6 +29,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
         with:
+          ref: main
           fetch-depth: 0
 
       - name: Fetch GitHub data and generate validated SVGs
@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git add stats/ profile-3d-contrib/profile-green-animate.svg
+          git add README.md stats/ profile-3d-contrib/profile-green-animate.svg
           if ! git diff --cached --quiet; then
             git commit -m "Update profile charts"
             git pull --rebase origin main

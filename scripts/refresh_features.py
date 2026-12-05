@@ -4,6 +4,7 @@ import argparse
 import datetime as dt
 import html
 import json
+import re
 from pathlib import Path
 import xml.etree.ElementTree as ET
 import update_profile as base
@@ -163,10 +164,19 @@ def refresh(data, star_events=None):
     outputs['stats/profile-data.json']=json.dumps(data,ensure_ascii=False,indent=2)+'\n'
     outputs['stats/star-events.json']=json.dumps(star_events,ensure_ascii=False,indent=2)+'\n'
     outputs['stats/star-snapshots.json']=json.dumps(records,ensure_ascii=False,indent=2)+'\n'
+    readme = ROOT/"README.md"
+    if readme.exists():
+        current, longest = streaks(days)
+        active = sum(row["count"] > 0 for row in days)
+        summary = f'<p align="center" class="contribution-summary">Current streak <b>{current} days</b> &nbsp; / &nbsp; Longest <b>{longest} days</b> &nbsp; / &nbsp; <b>{active} active days</b></p>'
+        updated, count = re.subn(r'<p align="center" class="contribution-summary">[\s\S]*?</p>', summary, readme.read_text(encoding="utf-8"), count=1)
+        if count != 1:
+            raise ValueError("README contribution summary marker is missing")
+        outputs["README.md"] = updated
     for name,content in outputs.items():
         target=ROOT/name;target.parent.mkdir(parents=True,exist_ok=True)
         temp=target.with_suffix(target.suffix+'.tmp');temp.write_bytes(content.encode('utf-8'));temp.replace(target)
-    print(json.dumps({'updated_at':data['updated_at'],'svg_assets':len(outputs)-2,'history_snapshots':len(records),'calendar_days':len(data['contribution_days'])}))
+    print(json.dumps({'updated_at':data['updated_at'],'svg_assets':sum(name.endswith('.svg') for name in outputs),'history_snapshots':len(records),'calendar_days':len(data['contribution_days'])}))
 
 
 if __name__=='__main__':
