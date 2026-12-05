@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "login": "lkun45598-lgtm",
-  "updated_at": "2026-12-05 14:11 UTC",
+  "updated_at": "2026-12-05 16:43 UTC",
   "repository_scope": "All owned repositories: public, private and forks; Jupyter notebooks included",
   "language_source": "GitHub repository language bytes",
   "contribution_source": "GitHub public profile contribution calendar",
@@ -140,9 +140,23 @@
       "stars": 3,
       "forks": 0,
       "created_at": "2026-03-28T08:00:48Z",
-      "pushed_at": "2026-12-05T14:10:57Z",
+      "pushed_at": "2026-12-05T16:20:23Z",
       "languages": {
-        "Python": 27598
+        "Python": 79920
+      }
+    },
+    {
+      "name": "lkun45598-lgtm.github.io",
+      "url": "https://github.com/lkun45598-lgtm/lkun45598-lgtm.github.io",
+      "private": false,
+      "fork": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-12-05T14:37:50Z",
+      "pushed_at": "2026-12-05T14:38:12Z",
+      "languages": {
+        "HTML": 11292,
+        "JavaScript": 801
       }
     },
     {
@@ -286,6 +300,20 @@
       }
     },
     {
+      "name": "SST_Diffusion_Temporal",
+      "url": "https://github.com/lkun45598-lgtm/SST_Diffusion_Temporal",
+      "private": false,
+      "fork": false,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-12-05T15:16:25Z",
+      "pushed_at": "2026-12-05T15:35:16Z",
+      "languages": {
+        "Python": 134869,
+        "Shell": 648
+      }
+    },
+    {
       "name": "SST_FTM",
       "url": "https://github.com/lkun45598-lgtm/SST_FTM",
       "private": false,
@@ -390,34 +418,34 @@
     }
   ],
   "languages": {
-    "Python": 22298403,
+    "Python": 22485594,
     "TeX": 380685,
     "Jupyter Notebook": 362271599,
-    "Shell": 254719,
+    "Shell": 255367,
     "Typst": 57052,
     "C++": 46411,
     "Batchfile": 3068,
     "C": 188075,
+    "HTML": 195310,
+    "JavaScript": 16810,
     "TypeScript": 10590221,
-    "HTML": 184018,
     "CSS": 59166,
     "Rust": 16625271,
-    "JavaScript": 16009,
     "PowerShell": 10570,
     "Handlebars": 746
   },
   "repository_totals": {
-    "count": 34,
+    "count": 36,
     "stars": 79
   },
   "repository_coverage": {
-    "expected_public": 27,
+    "expected_public": 29,
     "expected_private": 7,
-    "public": 27,
+    "public": 29,
     "private": 7,
-    "total": 34,
+    "total": 36,
     "forks": 0,
-    "language_responses": 34,
+    "language_responses": 36,
     "complete": true,
     "includes_forks": true,
     "includes_notebooks": true
@@ -1877,11 +1905,11 @@
     },
     {
       "date": "2026-12-04",
-      "count": 4
+      "count": 5
     },
     {
       "date": "2026-12-05",
-      "count": 3
+      "count": 11
     }
   ]
 }

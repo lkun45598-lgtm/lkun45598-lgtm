@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "captured_at": "2026-12-05T14:11:11.323074+00:00",
+  "captured_at": "2026-12-05T16:43:33.305347+00:00",
   "source": "GitHub REST current stargazers with starred_at timestamps",
   "series": [
     {
