@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
   "login": "lkun45598-lgtm",
-  "updated_at": "2026-12-09 22:58 UTC",
+  "updated_at": "2026-12-11 00:56 UTC",
   "repository_scope": "All owned repositories: public, private and forks; Jupyter notebooks included",
   "language_source": "GitHub repository language bytes",
   "contribution_source": "GitHub public profile contribution calendar",
-  "contribution_start": "2025-12-10",
-  "contribution_end": "2026-12-09",
+  "contribution_start": "2025-12-12",
+  "contribution_end": "2026-12-11",
   "followers": 6,
   "repositories": [
     {
@@ -140,7 +140,7 @@
       "stars": 3,
       "forks": 0,
       "created_at": "2026-03-28T08:00:48Z",
-      "pushed_at": "2026-12-09T20:15:58Z",
+      "pushed_at": "2026-12-10T22:10:55Z",
       "languages": {
         "Python": 79920
       }
@@ -323,10 +323,10 @@
       "stars": 0,
       "forks": 0,
       "created_at": "2026-12-05T15:16:25Z",
-      "pushed_at": "2026-12-08T08:36:25Z",
+      "pushed_at": "2026-12-10T16:36:40Z",
       "languages": {
-        "Python": 270115,
-        "Shell": 3400
+        "Python": 544981,
+        "Shell": 19711
       }
     },
     {
@@ -434,10 +434,10 @@
     }
   ],
   "languages": {
-    "Python": 22683275,
+    "Python": 22958141,
     "TeX": 380685,
     "Jupyter Notebook": 362271599,
-    "Shell": 258519,
+    "Shell": 274830,
     "Typst": 57052,
     "C++": 46411,
     "Batchfile": 3068,
@@ -467,14 +467,6 @@
     "includes_notebooks": true
   },
   "contribution_days": [
-    {
-      "date": "2025-12-10",
-      "count": 0
-    },
-    {
-      "date": "2025-12-11",
-      "count": 0
-    },
     {
       "date": "2025-12-12",
       "count": 0
@@ -1921,10 +1913,18 @@
     },
     {
       "date": "2026-12-08",
-      "count": 1
+      "count": 2
     },
     {
       "date": "2026-12-09",
+      "count": 0
+    },
+    {
+      "date": "2026-12-10",
+      "count": 1
+    },
+    {
+      "date": "2026-12-11",
       "count": 0
     }
   ]
