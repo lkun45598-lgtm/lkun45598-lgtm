@@ -55,11 +55,13 @@ for filename in ['star-history.svg','star-history-mobile.svg']:
     assert not chart.findall('.//s:text',ns), 'Lettering is outlined for portable SVG rendering'
 for filename in ['github-stats.svg','github-stats-mobile.svg']:
     overview=ET.parse(root/'stats'/filename)
+    assert overview.find('s:g/s:rect',ns).get('fill')=='#faf9f4', filename
     metrics=overview.findall('.//s:g[@data-metric]',ns)
     assert len(metrics)==4
     values=[group.find('s:text',ns).text for group in metrics]
     assert values[0]==f"{features.base.repository_count(data):,}"
     assert values[1]==f"{features.base.repository_stars(data):,}"
+    assert values[2]==f"{data['followers']:,}"
     assert values[3]==f"{sum(day['count'] for day in days):,}"
 coverage=data['repository_coverage']
 assert coverage['complete'] and coverage['total']==coverage['public']+coverage['private']
@@ -88,7 +90,7 @@ for filename in ['streak.svg','streak-mobile.svg']:
     chart=ET.parse(root/'stats'/filename)
     groups=chart.findall('.//s:g[@data-streak]',ns)
     assert [int(g.find('s:text',ns).text) for g in groups]==list(features.streaks(days))
-for filename in ['github-stats.svg','languages.svg','activity-graph.svg','project-stars.svg','trophy.svg','streak.svg','star-history.svg','repo-activity.svg']:
+for filename in ['languages.svg','activity-graph.svg','project-stars.svg','trophy.svg','streak.svg','star-history.svg','repo-activity.svg']:
     chart=ET.parse(root/'stats'/filename)
     assert chart.find('s:g/s:rect',ns).get('fill')=='#ffffff', filename
 assert terrain.find('s:g/s:rect',ns).get('fill')=='#ffffff'
@@ -128,8 +130,11 @@ assert readme.count('class="contribution-summary"')==1
 assert 'github-contribution-grid-snake.svg' in readme
 assert 'assets/snake-static.svg' in readme
 current,longest=features.streaks(days)
-assert f'Current streak <b>{current} days</b>' in readme
-assert f'Longest <b>{longest} days</b>' in readme
+assert [features.day_count(n) for n in (0, 1, 2)] == ['0 days', '1 day', '2 days']
+assert f'Current streak <b>{features.day_count(current)}</b>' in readme
+assert f'Longest <b>{features.day_count(longest)}</b>' in readme
+visible = readme.split('<details>', 1)[0]
+assert 'github-contribution-grid-snake.svg' in visible and 'stats/star-history.svg' in visible
 for phrase in ['not future forecasting','no invented ranks','is shown without a repository link','No unpublished research figures','These media are separate']:
     assert phrase not in readme
 assert 'prefers-color-scheme: dark' not in readme

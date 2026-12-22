@@ -14,6 +14,10 @@ ROOT = Path(__file__).resolve().parents[1]
 STATS = ROOT / "stats"
 
 
+def day_count(count):
+    return f"{count} day" if count == 1 else f"{count} days"
+
+
 def streaks(days):
     longest = run = 0
     for row in days:
@@ -168,7 +172,10 @@ def refresh(data, star_events=None):
     if readme.exists():
         current, longest = streaks(days)
         active = sum(row["count"] > 0 for row in days)
-        summary = f'<p align="center" class="contribution-summary">Current streak <b>{current} days</b> &nbsp; / &nbsp; Longest <b>{longest} days</b> &nbsp; / &nbsp; <b>{active} active days</b></p>'
+        active_label = "active day" if active == 1 else "active days"
+        summary = (f'<p align="center" class="contribution-summary">Current streak <b>{day_count(current)}</b>'
+                   f' &nbsp; / &nbsp; Longest <b>{day_count(longest)}</b>'
+                   f' &nbsp; / &nbsp; <b>{active} {active_label}</b></p>')
         updated, count = re.subn(r'<p align="center" class="contribution-summary">[\s\S]*?</p>', summary, readme.read_text(encoding="utf-8"), count=1)
         if count != 1:
             raise ValueError("README contribution summary marker is missing")

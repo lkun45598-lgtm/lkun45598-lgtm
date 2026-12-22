@@ -214,7 +214,7 @@ def text(x, y, value, size=13, fill="#e6edf3", weight=400, anchor="start"):
             f'font-weight="{weight}" text-anchor="{anchor}">{html.escape(str(value))}</text>')
 
 
-def svg(title, description, width, height, body, framed=False):
+def svg(title, description, width, height, body, framed=False, background="#ffffff"):
     # One palette for all statistics cards, independent of the viewer's theme.
     palette = {
         "#e6edf3": "#172033", "#fff": "#172033", "#f2f6fc": "#172033",
@@ -232,7 +232,7 @@ def svg(title, description, width, height, body, framed=False):
             f'<title id="title">{html.escape(title)}</title><desc id="desc">{html.escape(description)}</desc>'
             '<g font-family="Segoe UI, Helvetica, Arial, sans-serif">'
             f'<rect x=".5" y=".5" width="{width-1}" height="{height-1}" {frame} '
-            'fill="#ffffff"/>' + content + '</g></svg>\n')
+            f'fill="{background}"/>' + content + '</g></svg>\n')
 
 
 def repository_count(data):
@@ -244,24 +244,28 @@ def repository_stars(data):
 
 
 def stats_card(data, mobile=False):
-    width, height = (505, 314) if mobile else (1010, 186)
-    rows = [text(26, 36, "GitHub overview", 22, "#172033", 600)]
-    if not mobile:
-        rows.append(text(982, 36, data["updated_at"], 10, "#64748b", anchor="end"))
-    metrics = [(repository_count(data), "Repositories"), (repository_stars(data), "Repository stars"),
+    width, height = (505, 358) if mobile else (1010, 196)
+    accent, ink, subtle = "#11654e", "#202b26", "#505c54"
+    serif = '<g font-family="Georgia, Times New Roman, serif">'
+    rows = [
+        serif, text(28, 42, "GitHub overview", 28, ink), "</g>",
+        text(width - 28, 40, data["updated_at"], 14 if mobile else 13, subtle, anchor="end"),
+        f'<path d="M28 61H{width-28}" stroke="#b9c7be"/>',
+    ]
+    metrics = [(repository_count(data), "Repositories"),
+               (repository_stars(data), "Repository stars"),
                (data["followers"], "Followers"),
                (sum(day["count"] for day in data["contribution_days"]), "Contributions / 365 days")]
     for index, (value, label) in enumerate(metrics):
-        x = 26 + (index % 2)*247 if mobile else 26+index*246
-        y = 101+(index//2)*116 if mobile else 102
-        rows += [f'<g data-metric="{index}">', text(x, y, f"{value:,}", 36, "#172033", 600),
-                 text(x, y+27, label, 13, "#52627a"), '</g>']
+        x = 28 + (index % 2) * 230 if mobile else (28, 272, 516, 760)[index]
+        y = 126 + (index // 2) * 134 if mobile else 121
+        rows += [f'<g data-metric="{index}" font-family="Georgia, Times New Roman, serif">',
+                 text(x, y, f"{value:,}", 52 if mobile else 48, accent), "</g>",
+                 text(x, y + 30, label, 18 if mobile else 17, ink)]
         if index == 0 and data.get("repository_coverage"):
             c = data["repository_coverage"]
-            rows.append(text(x, y+47, f"{c['public']} public / {c['private']} private", 10, "#64748b"))
-    if mobile:
-        rows.append(text(26, 293, data["updated_at"], 10, "#64748b"))
-    return svg("GitHub overview", data["repository_scope"] + "; profile-visible contributions within 365 days", width, height, rows)
+            rows.append(text(x, y + 52, f"{c['public']} public / {c['private']} private", 15 if mobile else 14, subtle))
+    return svg("GitHub overview", data["repository_scope"] + "; profile-visible contributions within 365 days", width, height, rows, background="#faf9f4")
 
 
 def languages_card(data, mobile=False):
