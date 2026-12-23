@@ -21,7 +21,7 @@ My AI assistants share a project history with sources and human review for each 
 
 <picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/snake-static.svg"/><img src="https://raw.githubusercontent.com/lkun45598-lgtm/lkun45598-lgtm/output/github-contribution-grid-snake.svg" width="100%" alt="Animated GitHub contribution snake"/></picture>
 
-<p align="center" class="contribution-summary">Current streak <b>1 day</b> &nbsp; / &nbsp; Longest <b>20 days</b> &nbsp; / &nbsp; <b>148 active days</b></p>
+<p align="center" class="contribution-summary">Current streak <b>2 days</b> &nbsp; / &nbsp; Longest <b>20 days</b> &nbsp; / &nbsp; <b>148 active days</b></p>
 
 <a id="star-history"></a>
 
