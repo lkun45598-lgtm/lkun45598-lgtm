@@ -52,10 +52,12 @@ for filename in ['star-history.svg','star-history-mobile.svg']:
         assert int(points[-1].get('data-star-count'))==series['stars']
     labels={node.get('data-handtext') for node in chart.findall('.//s:g[@data-handtext]',ns)}
     assert {'Star History','GitHub Stars','Date'}<=labels
+    glyphs = {'#'+path.get('id') for path in chart.findall('.//s:defs/s:path', ns)}
+    assert glyphs and glyphs == {use.get('href') for use in chart.findall('.//s:use', ns)}
     assert not chart.findall('.//s:text',ns), 'Lettering is outlined for portable SVG rendering'
 for filename in ['github-stats.svg','github-stats-mobile.svg']:
     overview=ET.parse(root/'stats'/filename)
-    assert overview.find('s:g/s:rect',ns).get('fill')=='#faf9f4', filename
+    assert overview.find('s:g/s:rect',ns).get('fill')=='#08222e', filename
     metrics=overview.findall('.//s:g[@data-metric]',ns)
     assert len(metrics)==4
     values=[group.find('s:text',ns).text for group in metrics]
@@ -137,5 +139,6 @@ visible = readme.split('<details>', 1)[0]
 assert 'github-contribution-grid-snake.svg' in visible and 'stats/star-history.svg' in visible
 for phrase in ['not future forecasting','no invented ranks','is shown without a repository link','No unpublished research figures','These media are separate']:
     assert phrase not in readme
-assert 'prefers-color-scheme: dark' not in readme
+for image in re.findall(r'\./(assets/[^"\s]+)', readme):
+    assert (root/image).is_file(), image
 print(json.dumps({'calendar_days':365,'streak_cases':5,'svg_integrity':'valid','history_observations':len(history),'python_310_syntax':'valid','invalid_calendar_preserves_assets':True,'repository_coverage':coverage,'private_fixture_redaction':True}))

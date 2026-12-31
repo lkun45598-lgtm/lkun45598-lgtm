@@ -1,5 +1,11 @@
 # Media credits
 
+The sailboat banner in `sea/` is AI-generated artwork. The earlier AI-generated sunrise, seismograph and vortex covers are archived there.
+
+The images in `fields/` use synthetic data to illustrate the research tasks. Each left panel shows the available input and each right panel the reference field. They show artificial cloud gaps in a temperature field, two scalar wave simulations on different grids and a 1% sample of simulated vorticity. The linked project reports document the measured results separately.
+
+## Other assets
+
 - `tokenvane-icon.png`: published TokenVane application icon from https://github.com/lkun45598-lgtm/TokenVane/blob/main/src-tauri/icons/icon.png . `tokenvane-poster.svg` combines this icon with the project wordmark in a native SVG cover. TokenVane is based on https://github.com/farion1231/cc-switch .
 - `gulf-stream.png`: NASA PACE, Gulf Stream Eddy, observed 2 May 2024. https://pace.oceansciences.org/gallery_more.htm?id=2214 .
 - `cloud-vortices.jpg`: NASA / U.S. Geological Survey / Landsat-7 / NASA Goddard Space Flight Center, Extraordinary eddies, acquired 4 July 2002. https://science.nasa.gov/resource/extraordinary-eddies/ . `assimilation-poster.svg` embeds this image.

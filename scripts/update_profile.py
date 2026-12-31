@@ -16,6 +16,7 @@ from pathlib import Path
 import re
 import sys
 import subprocess
+import tempfile
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -146,7 +147,8 @@ def aggregate_repository_rows(rows, account):
         raise ValueError("Authenticated account must report its owned private-repository count")
     public = [row for row in rows if not row["private"]]
     private = [row for row in rows if row["private"]]
-    if len(public) != expected_public or len(private) != expected_private:
+    if (len(public) != expected_public or len(private) != expected_private
+            or len({row["name"].casefold() for row in rows}) != len(rows)):
         raise ValueError("Repository coverage is incomplete; full-account statistics were not written")
     languages = {}
     for row in rows:
@@ -198,6 +200,8 @@ def collect_star_events():
         repo, title, color = item
         stars = pages(f"/repos/{USERNAME}/{repo}/stargazers", accept="application/vnd.github.star+json")
         meta = api(f"/repos/{USERNAME}/{repo}")
+        if meta["private"]:
+            raise ValueError("Star History only covers public repositories")
         dates = sorted(row["starred_at"] for row in stars)
         if len(dates) != meta["stargazers_count"]:
             raise ValueError("Star count changed during collection; retry the refresh")
@@ -209,23 +213,13 @@ def collect_star_events():
             "source": "GitHub REST current stargazers with starred_at timestamps", "series": values}
 
 
-def text(x, y, value, size=13, fill="#e6edf3", weight=400, anchor="start"):
+def text(x, y, value, size=13, fill="#172033", weight=400, anchor="start"):
     return (f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" '
             f'font-weight="{weight}" text-anchor="{anchor}">{html.escape(str(value))}</text>')
 
 
 def svg(title, description, width, height, body, framed=False, background="#ffffff"):
-    # One palette for all statistics cards, independent of the viewer's theme.
-    palette = {
-        "#e6edf3": "#172033", "#fff": "#172033", "#f2f6fc": "#172033",
-        "#67d8dc": "#172033", "#81acff": "#172033", "#8cb4ff": "#4971be",
-        "#a7b6c7": "#52627a", "#9aabbd": "#64748b", "#a9b6c9": "#52627a",
-        "#9aaac0": "#64748b", "#abb9cd": "#52627a", "#b5c2d6": "#52627a",
-        "#acb9cc": "#52627a", "#8e9fb6": "#64748b", "#b4c8e7": "#52627a",
-        "#151d2a": "#f5f8fd", "#1c2938": "#edf2f8", "#243243": "#edf2f8",
-        "#263245": "#e4eaf2", "#253246": "#e4eaf2",
-    }
-    content = re.sub(r"#[0-9a-fA-F]{3,8}\b", lambda m: palette.get(m[0].lower(), m[0]), "".join(body))
+    content = "".join(body)
     frame = 'rx="12" stroke="#dfe6ef"' if framed else 'rx="0" stroke="none"'
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" '
             f'viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc">'
@@ -244,28 +238,26 @@ def repository_stars(data):
 
 
 def stats_card(data, mobile=False):
-    width, height = (505, 358) if mobile else (1010, 196)
-    accent, ink, subtle = "#11654e", "#202b26", "#505c54"
-    serif = '<g font-family="Georgia, Times New Roman, serif">'
-    rows = [
-        serif, text(28, 42, "GitHub overview", 28, ink), "</g>",
-        text(width - 28, 40, data["updated_at"], 14 if mobile else 13, subtle, anchor="end"),
-        f'<path d="M28 61H{width-28}" stroke="#b9c7be"/>',
-    ]
-    metrics = [(repository_count(data), "Repositories"),
-               (repository_stars(data), "Repository stars"),
-               (data["followers"], "Followers"),
-               (sum(day["count"] for day in data["contribution_days"]), "Contributions / 365 days")]
-    for index, (value, label) in enumerate(metrics):
-        x = 28 + (index % 2) * 230 if mobile else (28, 272, 516, 760)[index]
-        y = 126 + (index // 2) * 134 if mobile else 121
-        rows += [f'<g data-metric="{index}" font-family="Georgia, Times New Roman, serif">',
-                 text(x, y, f"{value:,}", 52 if mobile else 48, accent), "</g>",
-                 text(x, y + 30, label, 18 if mobile else 17, ink)]
-        if index == 0 and data.get("repository_coverage"):
-            c = data["repository_coverage"]
-            rows.append(text(x, y + 52, f"{c['public']} public / {c['private']} private", 15 if mobile else 14, subtle))
-    return svg("GitHub overview", data["repository_scope"] + "; profile-visible contributions within 365 days", width, height, rows, background="#faf9f4")
+    # Deep ocean ground, readable in both GitHub themes.
+    width, height = (505, 286) if mobile else (1010, 172)
+    ground, value_color, label_color, subtle = "#08222e", "#ffffff", "#9cc9c2", "#8fa9b0"
+    rows = []
+    coverage = data.get("repository_coverage")
+    scope = f"{coverage['public']} public, {coverage['private']} private" if coverage else ""
+    metrics = [(repository_count(data), "Repositories", scope),
+               (repository_stars(data), "Stars", "across all repositories"),
+               (data["followers"], "Followers", ""),
+               (sum(day["count"] for day in data["contribution_days"]), "Contributions", "in the past 365 days")]
+    for index, (value, label, detail) in enumerate(metrics):
+        x = 30 + (index % 2) * 236 if mobile else (36, 284, 532, 740)[index]
+        y = 66 + (index // 2) * 128 if mobile else 76
+        rows += [f'<g data-metric="{index}">',
+                 text(x, y, f"{value:,}", 46 if mobile else 48, value_color, 300), "</g>",
+                 text(x, y + 28, label, 17, label_color)]
+        if detail:
+            rows.append(text(x, y + 50, detail, 14, subtle))
+    return svg("GitHub overview", data["repository_scope"] + "; profile-visible contributions within 365 days; "
+               + data["updated_at"], width, height, rows, background=ground)
 
 
 def languages_card(data, mobile=False):
@@ -276,7 +268,6 @@ def languages_card(data, mobile=False):
         shown.append((f"Other ({len(languages)-7})", sum(size for _, size in languages[7:])))
     width, height, columns = (505, 320, 2) if mobile else (1010, 260, 3)
     rows = [text(26, 36, "Repository languages", 22, "#172033", 600)]
-    c = data.get("repository_coverage", {})
     scope = f"{repository_count(data)} repositories · {len(languages)} language categories"
     rows.append(text(26, 61, scope, 11, "#64748b"))
     barx, bary, barw = 26, 83, width-52
@@ -306,8 +297,8 @@ def activity_card(data):
     days = data["contribution_days"]
     first = dt.date.fromisoformat(days[0]["date"])
     origin = first - dt.timedelta(days=(first.weekday() + 1) % 7)
-    rows = [text(24, 34, "Contribution calendar", 22, "#67d8dc", 600),
-            text(24, 55, f"{data['contribution_start']} — {data['contribution_end']} · GitHub profile-visible activity", 12, "#a7b6c7"),
+    rows = [text(24, 34, "Contribution calendar", 22, "#172033", 600),
+            text(24, 55, f"{data['contribution_start']} — {data['contribution_end']} · GitHub profile-visible activity", 12, "#52627a"),
             text(982, 34, f"{sum(d['count'] for d in days):,} contributions", 14, anchor="end")]
     peak = max(day["count"] for day in days)
     colors = ["#edf2ee", "#bfe5cb", "#76c995", "#36a66b", "#177b4a"]
@@ -318,14 +309,14 @@ def activity_card(data):
         level = 0 if day["count"] == 0 else min(4, 1 + int(3 * (day["count"] / peak) ** .5))
         rows.append(f'<rect x="{x}" y="{y}" width="13" height="13" rx="2" fill="{colors[level]}"><title>{date}: {day["count"]} contributions</title></rect>')
         if date.day == 1:
-            rows.append(text(x, 80, date.strftime("%b"), 10, "#a7b6c7"))
+            rows.append(text(x, 80, date.strftime("%b"), 10, "#52627a"))
     for row, label in [(1, "Mon"), (3, "Wed"), (5, "Fri")]:
-        rows.append(text(24, 101 + row * 17, label, 9, "#9aabbd"))
-    rows.append(text(24, 233, "Updated " + data["updated_at"], 10, "#9aabbd"))
-    rows.append(text(824, 233, "Less", 10, "#9aabbd"))
+        rows.append(text(24, 101 + row * 17, label, 9, "#64748b"))
+    rows.append(text(24, 233, "Updated " + data["updated_at"], 10, "#64748b"))
+    rows.append(text(824, 233, "Less", 10, "#64748b"))
     for i, color in enumerate(colors):
         rows.append(f'<rect x="{855+i*17}" y="222" width="13" height="13" rx="2" fill="{color}"/>')
-    rows.append(text(944, 233, "More", 10, "#9aabbd"))
+    rows.append(text(944, 233, "More", 10, "#64748b"))
     return svg("GitHub contribution calendar", "365 calendar days from GitHub's profile contribution calendar", 1010, 252, rows)
 
 
@@ -333,31 +324,39 @@ def star_card(data):
     repos = {repo["name"]: repo for repo in data["repositories"]}
     selected = [(label, color, repos[name]["stars"]) for name, label, color in STAR_REPOS if name in repos]
     ceiling = max(1, max((count for _, _, count in selected), default=0))
-    rows = [text(24, 34, "Selected project stars", 22, "#67d8dc", 600),
-            text(24, 55, "Current counts · selected public repositories", 12, "#a7b6c7")]
+    rows = [text(24, 34, "Selected project stars", 22, "#172033", 600),
+            text(24, 55, "Current counts · selected public repositories", 12, "#52627a")]
     for i, (label, color, count) in enumerate(selected):
         y = 88 + i * 32
         rows += [text(24, y, label, 13),
-                 f'<rect x="220" y="{y-11}" width="700" height="13" rx="3" fill="#1c2938"/>',
+                 f'<rect x="220" y="{y-11}" width="700" height="13" rx="3" fill="#edf2f8"/>',
                  f'<rect x="220" y="{y-11}" width="{700*count/ceiling:.2f}" height="13" rx="3" fill="{color}"/>',
                  text(978, y, count, 13, anchor="end")]
-    rows.append(text(24, 266, "Updated " + data["updated_at"] + " · GitHub public repository data", 10, "#9aabbd"))
+    rows.append(text(24, 266, "Updated " + data["updated_at"] + " · GitHub public repository data", 10, "#64748b"))
     return svg("Selected project stars", "Current star counts from the same public repository snapshot as the overview", 1010, 284, rows)
 
 
-def write_snapshot(data):
-    outputs = {"github-stats.svg": stats_card(data), "languages.svg": languages_card(data),
-               "activity-graph.svg": activity_card(data), "project-stars.svg": star_card(data)}
+def write_files(root, outputs):
+    """Check every SVG before replacing any file. Leave unchanged files alone."""
     for name, content in outputs.items():
-        if ET.fromstring(content).tag != "{http://www.w3.org/2000/svg}svg":
+        if name.endswith(".svg") and ET.fromstring(content).tag != "{http://www.w3.org/2000/svg}svg":
             raise ValueError(f"Invalid SVG: {name}")
-    outputs["profile-data.json"] = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
-    target = ROOT / "stats"
-    target.mkdir(exist_ok=True)
     for name, content in outputs.items():
-        temp = target / (name + ".tmp")
-        temp.write_bytes(content.encode("utf-8"))
-        temp.replace(target / name)
+        target = root / name
+        if target.exists() and target.read_text(encoding="utf-8") == content:
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=target.parent, delete=False) as temp:
+            temp.write(content.encode("utf-8"))
+        Path(temp.name).replace(target)
+
+
+def write_snapshot(data):
+    write_files(ROOT / "stats", {
+        "github-stats.svg": stats_card(data), "languages.svg": languages_card(data),
+        "activity-graph.svg": activity_card(data), "project-stars.svg": star_card(data),
+        "profile-data.json": json.dumps(data, ensure_ascii=False, indent=2) + "\n",
+    })
 
 
 def main():

@@ -1,25 +1,43 @@
-<a href="https://lkun45598-lgtm.github.io/"><picture><source media="(max-width: 600px)" srcset="./assets/portfolio-compact.jpg"><img src="./assets/portfolio-wide.jpg" width="100%" alt="Hi, I’m ZhengLei. I study AI at South China Agricultural University. I work on ocean and seismic data, and build tools for developers."></picture></a>
+<a href="https://lkun45598-lgtm.github.io/"><picture><source media="(max-width: 600px)" srcset="./assets/sea/sea-mobile.webp"><img src="./assets/sea/sea.webp" width="100%" alt="ZhengLei. Diffusion models and data assimilation"></picture></a>
 
-<p align="center"><b><a href="https://lkun45598-lgtm.github.io/">Portfolio</a></b> &nbsp; · &nbsp; <a href="https://lkun45598-lgtm.github.io/?lang=zh">中文主页</a> &nbsp; · &nbsp; <a href="mailto:lkun45598@gmail.com">Email</a></p>
+I’m an undergraduate studying artificial intelligence at [South China Agricultural University](https://www.scau.edu.cn/). My research interests are **scientific machine learning** and **data assimilation**.
 
-## Selected work
+I use diffusion models to reconstruct sea surface temperatures, seismic wavefields and fluid flows. My current focus is estimating ocean temperatures where clouds obscure infrared satellite observations.
 
-**[SST Diffusion](https://github.com/lkun45598-lgtm/SST_Reconstruction_Diffusion)** &nbsp; · &nbsp; `Python` `PyTorch`<br>
-I estimate sea temperatures beneath clouds using satellite data. [12-frame model ↗](https://github.com/lkun45598-lgtm/SST_Diffusion_Temporal)
+[Projects](https://lkun45598-lgtm.github.io/#work) &nbsp; · &nbsp; [中文主页](https://lkun45598-lgtm.github.io/?lang=zh) &nbsp; · &nbsp; [Email](mailto:lkun45598@gmail.com)
 
-**[TokenVane](https://github.com/lkun45598-lgtm/TokenVane)** &nbsp; · &nbsp; `Rust` `Tauri` `TypeScript`<br>
-I track token use and estimated AI coding costs by project. [Desktop releases ↗](https://github.com/lkun45598-lgtm/TokenVane/releases/latest)
+### Research projects
 
-**[RecallWiki](https://github.com/lkun45598-lgtm/RecallWiki)** &nbsp; · &nbsp; `Python` `SQLite` `MCP`<br>
-My AI assistants share a project history with sources and human review for each decision.
+<a href="https://github.com/lkun45598-lgtm/SST_Diffusion_Temporal"><picture><source media="(min-width: 740px)" srcset="./assets/fields/temperature.webp 3x"><source srcset="./assets/fields/temperature.webp 1x"><img align="right" src="./assets/fields/temperature.webp" alt="Simulated sea surface temperature with cloud gaps beside the complete field"></picture></a>
+**Sea surface temperature beneath clouds**
 
-**More** &nbsp; [Wave_movie](https://github.com/lkun45598-lgtm/Wave_movie) · [Assimilation](https://github.com/lkun45598-lgtm/Reconstruction-Diffusion-Assimilation-) · [Mercury X1](https://github.com/lkun45598-lgtm/Robotic)
+I started with [single satellite images](https://github.com/lkun45598-lgtm/SST_Reconstruction_Diffusion). Fine-tuning my [12-frame model](https://github.com/lkun45598-lgtm/SST_Diffusion_Temporal) cut RMSE by **[22%](https://github.com/lkun45598-lgtm/SST_Diffusion_Temporal/blob/main/docs/legacy_edm.md)** on artificially masked pixels, yet errors in local temperature differences grew. I now study [hourly changes and ocean fronts](https://github.com/lkun45598-lgtm/SST_Diffusion_Temporal/tree/main/physres).<br clear="right">
 
-<picture><source media="(max-width: 600px)" srcset="./stats/github-stats-mobile.svg"/><img src="./stats/github-stats.svg" width="100%" alt="GitHub overview · repositories, stars, followers and contributions over 365 days"/></picture>
+<a href="https://github.com/lkun45598-lgtm/Wave_movie"><picture><source media="(min-width: 740px)" srcset="./assets/fields/wavefield.webp 3x"><source srcset="./assets/fields/wavefield.webp 1x"><img align="right" src="./assets/fields/wavefield.webp" alt="Wavefront at the same time in independent 50 by 37 and 200 by 148 simulations"></picture></a>
+**Seismic wavefield super-resolution**
 
-### Contribution Snake
+I trained [Wavelet-ResShift](https://github.com/lkun45598-lgtm/Wave_movie) on independent coarse and fine simulations to recover three velocity components from one snapshot. On 23 held-out New Zealand earthquakes, it achieved **[17% lower RMSE](https://github.com/lkun45598-lgtm/Wave_movie/blob/final/docs/FINAL_MODEL_METRICS_SUMMARY.md)** than EDM.<br clear="right">
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/snake-static.svg"/><img src="https://raw.githubusercontent.com/lkun45598-lgtm/lkun45598-lgtm/output/github-contribution-grid-snake.svg" width="100%" alt="Animated GitHub contribution snake"/></picture>
+<a href="https://github.com/lkun45598-lgtm/Reconstruction-Diffusion-Assimilation-"><picture><source media="(min-width: 740px)" srcset="./assets/fields/vorticity.webp 3x"><source srcset="./assets/fields/vorticity.webp 1x"><img align="right" src="./assets/fields/vorticity.webp" alt="A sample of one percent of the grid points beside the complete simulated vorticity field"></picture></a>
+**Tracking fluid flow with sparse sensors**
+
+If sensors cover [1% of the grid](https://github.com/lkun45598-lgtm/Reconstruction-Diffusion-Assimilation-), how well can we track the other 99%? I use a diffusion model to correct each forecast with fresh observations. At every [assimilation step](https://github.com/lkun45598-lgtm/Reconstruction-Diffusion-Assimilation-/blob/main/src/rdda/cycle.py), I measure the error where there are no sensors.<br clear="right">
+
+<sub>These illustrations pair simulated inputs with reference fields. [Try the interactive comparisons](https://lkun45598-lgtm.github.io/#research)</sub>
+
+### Software and robotics
+
+**[TokenVane](https://github.com/lkun45598-lgtm/TokenVane)** · I built this to see what each coding project costs across AI models, on my computer and on remote servers.
+
+**[RecallWiki](https://github.com/lkun45598-lgtm/RecallWiki)** · When I switch AI assistants, they can trace a project decision back to the exact page or line I used.
+
+**[Mercury X1](https://github.com/lkun45598-lgtm/Robotic)** · I programmed a robot to find a pen with stereo cameras, pick it up, deliver it to another table and navigate home.
+
+### On GitHub
+
+<picture><source media="(max-width: 600px)" srcset="./stats/github-stats-mobile.svg"/><img src="./stats/github-stats.svg" width="100%" alt="GitHub overview: repositories, stars, followers and contributions over 365 days"/></picture>
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="./assets/snake-static.svg"/><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/lkun45598-lgtm/lkun45598-lgtm/output/github-contribution-grid-snake-dark.svg"/><img src="https://raw.githubusercontent.com/lkun45598-lgtm/lkun45598-lgtm/output/github-contribution-grid-snake.svg" width="100%" alt="Animated GitHub contribution snake"/></picture>
 
 <p align="center" class="contribution-summary">Current streak <b>1 day</b> &nbsp; / &nbsp; Longest <b>20 days</b> &nbsp; / &nbsp; <b>153 active days</b></p>
 
@@ -40,6 +58,6 @@ My AI assistants share a project history with sources and human review for each 
 
 Repository and language totals include my public and private repositories, forks and notebooks. Private data appears only in aggregate. The streaks cover 365 days. Star history uses the timestamps of current stargazers on selected public repositories.
 
-Banner image from [NASA PACE](https://pace.oceansciences.org/gallery_more.htm?id=2214). TokenVane is built on [CC Switch](https://github.com/farion1231/cc-switch).
+The sailboat banner is AI-generated. The project figures and interactive comparisons use illustrative simulations. [NASA PACE](https://pace.oceansciences.org/gallery_more.htm?id=2214) provides a satellite view of a Gulf Stream eddy. TokenVane is built on [CC Switch](https://github.com/farion1231/cc-switch).
 
 </details>
