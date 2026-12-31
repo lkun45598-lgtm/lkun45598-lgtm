@@ -1,12 +1,12 @@
 {
   "schema_version": 2,
   "login": "lkun45598-lgtm",
-  "updated_at": "2026-12-30 15:41 UTC",
+  "updated_at": "2026-12-31 13:47 UTC",
   "repository_scope": "All owned repositories: public, private and forks; Jupyter notebooks included",
   "language_source": "GitHub repository language bytes",
   "contribution_source": "GitHub public profile contribution calendar",
-  "contribution_start": "2025-12-31",
-  "contribution_end": "2026-12-30",
+  "contribution_start": "2026-01-01",
+  "contribution_end": "2026-12-31",
   "followers": 6,
   "repositories": [
     {
@@ -82,6 +82,37 @@
       }
     },
     {
+      "name": "deepeval",
+      "url": "https://github.com/lkun45598-lgtm/deepeval",
+      "private": false,
+      "fork": true,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-12-31T09:18:36Z",
+      "pushed_at": "2026-12-31T09:19:17Z",
+      "languages": {
+        "Python": 12441145,
+        "TypeScript": 2064750,
+        "JavaScript": 11017
+      }
+    },
+    {
+      "name": "exa-py",
+      "url": "https://github.com/lkun45598-lgtm/exa-py",
+      "private": false,
+      "fork": true,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-12-31T10:45:01Z",
+      "pushed_at": "2026-12-31T10:45:49Z",
+      "languages": {
+        "Python": 1234327,
+        "Jinja": 1276,
+        "Makefile": 204,
+        "Shell": 84
+      }
+    },
+    {
       "name": "High-Speed-Rail-Ticket-Booking-Management-System.",
       "url": "https://github.com/lkun45598-lgtm/High-Speed-Rail-Ticket-Booking-Management-System.",
       "private": false,
@@ -153,7 +184,7 @@
       "stars": 3,
       "forks": 0,
       "created_at": "2026-03-28T08:00:48Z",
-      "pushed_at": "2026-12-30T13:52:32Z",
+      "pushed_at": "2026-12-31T13:47:35Z",
       "languages": {
         "Python": 80788
       }
@@ -166,7 +197,7 @@
       "stars": 0,
       "forks": 0,
       "created_at": "2026-12-05T14:37:50Z",
-      "pushed_at": "2026-12-22T17:06:34Z",
+      "pushed_at": "2026-12-31T13:47:23Z",
       "languages": {
         "HTML": 13117,
         "CSS": 10020,
@@ -200,6 +231,24 @@
       }
     },
     {
+      "name": "mcp-agent",
+      "url": "https://github.com/lkun45598-lgtm/mcp-agent",
+      "private": false,
+      "fork": true,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-12-31T09:17:32Z",
+      "pushed_at": "2026-12-31T09:18:37Z",
+      "languages": {
+        "Python": 4253896,
+        "TypeScript": 8905,
+        "CSS": 2560,
+        "Shell": 1445,
+        "Makefile": 1046,
+        "HTML": 472
+      }
+    },
+    {
       "name": "ML_Practice",
       "url": "https://github.com/lkun45598-lgtm/ML_Practice",
       "private": false,
@@ -212,6 +261,21 @@
         "Python": 254881,
         "TeX": 124373,
         "Shell": 8652
+      }
+    },
+    {
+      "name": "portkey-python-sdk",
+      "url": "https://github.com/lkun45598-lgtm/portkey-python-sdk",
+      "private": false,
+      "fork": true,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-12-31T10:48:02Z",
+      "pushed_at": "2026-12-31T10:48:23Z",
+      "languages": {
+        "Python": 5206383,
+        "Shell": 2135,
+        "Makefile": 1089
       }
     },
     {
@@ -337,9 +401,10 @@
       "stars": 0,
       "forks": 0,
       "created_at": "2026-12-05T15:16:25Z",
-      "pushed_at": "2026-12-25T14:56:04Z",
+      "pushed_at": "2026-12-31T05:43:19Z",
       "languages": {
-        "Python": 286816
+        "Python": 444653,
+        "C++": 6370
       }
     },
     {
@@ -385,6 +450,19 @@
       }
     },
     {
+      "name": "tavily-python",
+      "url": "https://github.com/lkun45598-lgtm/tavily-python",
+      "private": false,
+      "fork": true,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-12-31T10:09:31Z",
+      "pushed_at": "2026-12-31T10:12:16Z",
+      "languages": {
+        "Python": 159738
+      }
+    },
+    {
       "name": "The-homework-of-Numerical-Analysis",
       "url": "https://github.com/lkun45598-lgtm/The-homework-of-Numerical-Analysis",
       "private": false,
@@ -417,6 +495,22 @@
         "PowerShell": 8994,
         "Shell": 5292,
         "Handlebars": 746
+      }
+    },
+    {
+      "name": "Upsonic",
+      "url": "https://github.com/lkun45598-lgtm/Upsonic",
+      "private": false,
+      "fork": true,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-12-31T10:04:40Z",
+      "pushed_at": "2026-12-31T10:06:04Z",
+      "languages": {
+        "Python": 13018943,
+        "Jupyter Notebook": 395471,
+        "Makefile": 9593,
+        "Shell": 984
       }
     },
     {
@@ -453,7 +547,7 @@
       "stars": 0,
       "forks": 0,
       "created_at": "2026-12-30T08:11:04Z",
-      "pushed_at": "2026-12-30T08:11:57Z",
+      "pushed_at": "2026-12-31T11:12:59Z",
       "languages": {
         "Python": 7557093,
         "CSS": 14178,
@@ -463,44 +557,42 @@
     }
   ],
   "languages": {
-    "Python": 30400538,
+    "Python": 66872807,
     "TeX": 380685,
-    "Jupyter Notebook": 362271599,
-    "Shell": 255700,
+    "Jupyter Notebook": 362667070,
+    "Shell": 260348,
     "Typst": 57052,
-    "C++": 46411,
+    "C++": 52781,
     "Batchfile": 3068,
+    "TypeScript": 12713578,
+    "JavaScript": 31573,
+    "Jinja": 1276,
+    "Makefile": 11932,
     "C": 188075,
-    "HTML": 203622,
-    "CSS": 84885,
-    "JavaScript": 20556,
-    "TypeScript": 10639923,
+    "HTML": 204094,
+    "CSS": 87445,
     "PowerShell": 9477,
     "Rust": 16643439,
     "Handlebars": 746,
     "Dockerfile": 461
   },
   "repository_totals": {
-    "count": 39,
+    "count": 45,
     "stars": 81
   },
   "repository_coverage": {
-    "expected_public": 32,
+    "expected_public": 38,
     "expected_private": 7,
-    "public": 32,
+    "public": 38,
     "private": 7,
-    "total": 39,
-    "forks": 1,
-    "language_responses": 39,
+    "total": 45,
+    "forks": 7,
+    "language_responses": 45,
     "complete": true,
     "includes_forks": true,
     "includes_notebooks": true
   },
   "contribution_days": [
-    {
-      "date": "2025-12-31",
-      "count": 0
-    },
     {
       "date": "2026-01-01",
       "count": 0
@@ -1956,6 +2048,10 @@
     {
       "date": "2026-12-30",
       "count": 6
+    },
+    {
+      "date": "2026-12-31",
+      "count": 15
     }
   ]
 }
