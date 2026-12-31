@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "login": "lkun45598-lgtm",
-  "updated_at": "2026-12-31 13:47 UTC",
+  "updated_at": "2026-12-31 15:54 UTC",
   "repository_scope": "All owned repositories: public, private and forks; Jupyter notebooks included",
   "language_source": "GitHub repository language bytes",
   "contribution_source": "GitHub public profile contribution calendar",
@@ -36,6 +36,29 @@
         "Jupyter Notebook": 351271586,
         "Python": 1018530,
         "Shell": 435
+      }
+    },
+    {
+      "name": "agentops",
+      "url": "https://github.com/lkun45598-lgtm/agentops",
+      "private": false,
+      "fork": true,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-12-31T14:10:06Z",
+      "pushed_at": "2026-12-31T14:10:30Z",
+      "languages": {
+        "Python": 3119875,
+        "TypeScript": 1947189,
+        "PLpgSQL": 47036,
+        "Shell": 30057,
+        "CSS": 18413,
+        "JavaScript": 12761,
+        "Jinja": 8117,
+        "Dockerfile": 5380,
+        "Just": 5187,
+        "HTML": 2300,
+        "Go Template": 2043
       }
     },
     {
@@ -184,9 +207,9 @@
       "stars": 3,
       "forks": 0,
       "created_at": "2026-03-28T08:00:48Z",
-      "pushed_at": "2026-12-31T13:47:35Z",
+      "pushed_at": "2026-12-31T14:05:33Z",
       "languages": {
-        "Python": 80788
+        "Python": 71682
       }
     },
     {
@@ -199,9 +222,9 @@
       "created_at": "2026-12-05T14:37:50Z",
       "pushed_at": "2026-12-31T13:47:23Z",
       "languages": {
-        "HTML": 13117,
-        "CSS": 10020,
-        "JavaScript": 4547
+        "HTML": 22260,
+        "CSS": 13311,
+        "JavaScript": 5662
       }
     },
     {
@@ -246,6 +269,25 @@
         "Shell": 1445,
         "Makefile": 1046,
         "HTML": 472
+      }
+    },
+    {
+      "name": "Memori",
+      "url": "https://github.com/lkun45598-lgtm/Memori",
+      "private": false,
+      "fork": true,
+      "stars": 0,
+      "forks": 0,
+      "created_at": "2026-12-31T14:21:41Z",
+      "pushed_at": "2026-12-31T14:22:03Z",
+      "languages": {
+        "Python": 1507763,
+        "TypeScript": 439924,
+        "Rust": 318399,
+        "Jupyter Notebook": 62050,
+        "JavaScript": 34412,
+        "Makefile": 6681,
+        "Dockerfile": 710
       }
     },
     {
@@ -557,37 +599,40 @@
     }
   ],
   "languages": {
-    "Python": 66872807,
+    "Python": 71491339,
     "TeX": 380685,
-    "Jupyter Notebook": 362667070,
-    "Shell": 260348,
+    "Jupyter Notebook": 362729120,
+    "Shell": 290405,
+    "TypeScript": 15100691,
+    "PLpgSQL": 47036,
+    "CSS": 109149,
+    "JavaScript": 79861,
+    "Jinja": 9393,
+    "Dockerfile": 6551,
+    "Just": 5187,
+    "HTML": 215537,
+    "Go Template": 2043,
     "Typst": 57052,
     "C++": 52781,
     "Batchfile": 3068,
-    "TypeScript": 12713578,
-    "JavaScript": 31573,
-    "Jinja": 1276,
-    "Makefile": 11932,
+    "Makefile": 18613,
     "C": 188075,
-    "HTML": 204094,
-    "CSS": 87445,
+    "Rust": 16961838,
     "PowerShell": 9477,
-    "Rust": 16643439,
-    "Handlebars": 746,
-    "Dockerfile": 461
+    "Handlebars": 746
   },
   "repository_totals": {
-    "count": 45,
+    "count": 47,
     "stars": 81
   },
   "repository_coverage": {
-    "expected_public": 38,
+    "expected_public": 40,
     "expected_private": 7,
-    "public": 38,
+    "public": 40,
     "private": 7,
-    "total": 45,
-    "forks": 7,
-    "language_responses": 45,
+    "total": 47,
+    "forks": 9,
+    "language_responses": 47,
     "complete": true,
     "includes_forks": true,
     "includes_notebooks": true
@@ -2051,7 +2096,7 @@
     },
     {
       "date": "2026-12-31",
-      "count": 15
+      "count": 19
     }
   ]
 }
